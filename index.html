@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fullstack Sheets - Jalur Belajar Fullstack</title>
+    <meta
+      name="description"
+      content="Website belajar fullstack statis dengan roadmap HTML, Git, CSS, Web Fundamental, JavaScript, backend debugging, SQL, database design, PHP, Laravel, testing, system design, DevOps, security, dan performance."
+    />
+    <meta name="theme-color" content="#f97316" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Finlandica:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#html" aria-label="Fullstack Sheets">
+          <span class="brand-mark">FS</span>
+          <span>
+            <strong>Fullstack Sheets</strong>
+            <small>Learning Journey</small>
+          </span>
+        </a>
+
+        <nav class="app-nav" aria-label="Navigasi aplikasi">
+          <button class="app-nav-link active" type="button" data-action="show-path">
+            <i data-lucide="map"></i>
+            <span>Journey</span>
+          </button>
+          <button class="app-nav-link" type="button" data-action="show-playground">
+            <i data-lucide="code-2"></i>
+            <span>Playground</span>
+          </button>
+          <button class="app-nav-link" type="button" data-action="show-challenges">
+            <i data-lucide="terminal"></i>
+            <span>Challenges</span>
+          </button>
+          <button class="app-nav-link" type="button" data-action="show-review">
+            <i data-lucide="repeat-2"></i>
+            <span>Review</span>
+          </button>
+          <button class="app-nav-link" type="button" data-action="show-speak">
+            <i data-lucide="messages-square"></i>
+            <span>Bicara</span>
+          </button>
+          <button class="app-nav-link" type="button" data-action="show-badges">
+            <i data-lucide="badge-check"></i>
+            <span>Badges</span>
+          </button>
+        </nav>
+
+        <label class="search-box" for="topicSearch">
+          <i data-lucide="search"></i>
+          <input id="topicSearch" type="search" placeholder="Cari topik..." autocomplete="off" />
+        </label>
+
+        <nav class="topic-nav" id="topicNav" aria-label="Topik belajar"></nav>
+
+        <div class="sidebar-note">
+          <i data-lucide="rocket"></i>
+          <span>Deploy-ready untuk GitHub Pages.</span>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <button class="icon-btn mobile-only" type="button" data-action="toggle-sidebar" aria-label="Buka menu">
+            <i data-lucide="menu"></i>
+          </button>
+
+          <div class="topbar-title">
+            <span class="eyebrow">Jalur Fullstack Developer</span>
+            <strong id="currentTopicTitle">HTML</strong>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="ghost-btn" type="button" data-action="continue">
+              <i data-lucide="play"></i>
+              <span>Lanjut</span>
+            </button>
+            <button class="icon-btn" type="button" data-action="export-progress" aria-label="Export progress">
+              <i data-lucide="download"></i>
+            </button>
+            <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Ganti tema">
+              <i data-lucide="sun-moon"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="workspace" id="pathWorkspace">
+          <section class="content-column" aria-live="polite">
+            <section class="path-header">
+              <div class="path-copy">
+                <div class="crumbs">
+                  <span>Learning Journey</span>
+                  <i data-lucide="chevron-right"></i>
+                  <span>Fullstack</span>
+                </div>
+                <h1>Jalur Fullstack Developer</h1>
+                <p>
+                  Kuasai fondasi frontend, backend PHP/Laravel, database, testing, deployment,
+                  keamanan, dan performa melalui materi ringkas, latihan, quiz, dan milestone.
+                </p>
+                <div class="stat-grid" id="statGrid"></div>
+              </div>
+
+              <figure class="path-visual" aria-label="Peta belajar visual">
+                <canvas id="pathCanvas" width="520" height="320"></canvas>
+              </figure>
+            </section>
+
+            <section class="path-map-section">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Roadmap</span>
+                  <h2>Peta Topik</h2>
+                </div>
+                <div class="segmented" role="tablist" aria-label="Filter tahap">
+                  <button type="button" class="segment active" data-stage-filter="all">Semua</button>
+                  <button type="button" class="segment" data-stage-filter="fondasi">Fondasi</button>
+                  <button type="button" class="segment" data-stage-filter="backend">Backend</button>
+                  <button type="button" class="segment" data-stage-filter="lanjutan">Lanjutan</button>
+                </div>
+              </div>
+              <div class="path-map" id="pathMap"></div>
+            </section>
+
+            <section class="topic-panel" id="topicPanel"></section>
+          </section>
+
+          <aside class="right-rail" id="rightRail" aria-label="Progress belajar"></aside>
+        </div>
+
+        <section class="lesson-workspace" id="lessonWorkspace" hidden aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div class="scrim" id="scrim" data-action="toggle-sidebar"></div>
+
+    <noscript>
+      <div class="noscript">
+        Website ini membutuhkan JavaScript untuk progress, quiz, dan playground.
+      </div>
+    </noscript>
+  </body>
+</html>
